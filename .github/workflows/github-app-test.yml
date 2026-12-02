@@ -1,0 +1,14 @@
+name: GITT-1 GitHub Actions Test
+
+on:
+  push:
+    branches:
+      - github-pr-test
+  workflow_dispatch:
+
+jobs:
+  integration-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run integration test
+        run: echo "GITT-1 GitHub Actions integration test"
