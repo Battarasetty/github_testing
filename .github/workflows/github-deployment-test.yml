@@ -1,0 +1,44 @@
+
+name: GITT-1 GitHub Deployment Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deployment-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create GitHub test deployment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+
+            const deployment = await github.rest.repos.createDeployment({
+              owner,
+              repo,
+              ref: context.sha,
+              task: "deploy:test",
+              auto_merge: false,
+              required_contexts: [],
+              environment: "dojopm-test",
+              description: "GITT-1 test deployment",
+              transient_environment: true,
+              production_environment: false
+            });
+
+            const deploymentId = deployment.data.id;
+
+            await github.rest.repos.createDeploymentStatus({
+              owner,
+              repo,
+              deployment_id: deploymentId,
+              state: "success",
+              description: "DojoPM GitHub deployment test successful"
+            });
+
+            core.info(`Deployment created: ${deploymentId}`);
