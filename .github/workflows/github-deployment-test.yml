@@ -2,6 +2,9 @@
 name: GITT-1 GitHub Deployment Test
 
 on:
+  push:
+    branches:
+      - github-pr-test
   workflow_dispatch:
 
 permissions:
